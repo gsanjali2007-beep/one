@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASE 0828 — THE RED FILE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="glitch-overlay" class="glitch-overlay hidden" aria-hidden="true">
+    <div class="glitch-box">
+      <p class="glitch-line">CASE DATABASE CORRUPTED</p>
+      <p class="glitch-line">RECHECKING...</p>
+      <p class="glitch-line">CASE 0828 // CASE TYPE: UNKNOWN</p>
+      <p class="glitch-line glitch-highlight">SUBJECT FOUND: JI</p>
+    </div>
+  </div>
+
+  <div id="game-shell">
+    <header class="top-bar">
+      <div>
+        <span class="badge">THRILLER CASE FILE // 0828</span>
+        <h1>THE RED FILE</h1>
+        <p class="sub-text">Blackwood House — Heavy Rain — Five-Stage Investigation</p>
+      </div>
+      <button id="reset-btn" class="btn btn-ghost" type="button">Reset Case</button>
+    </header>
+
+    <nav id="stage-nav" class="tabs" aria-label="Case Stages"></nav>
+
+    <main class="container">
+      <section id="stage-1" class="stage-panel active">
+        <div class="panel-head">
+          <h2>Stage 1 — Initial Incident Report</h2>
+          <p>Filed at Blackwood House during heavy rain. Complete the report check puzzle to open Full Case Analysis.</p>
+        </div>
+
+        <article class="box-panel">
+          <span class="tag">INCIDENT REPORT // FORM 0828-A</span>
+          <h3>Preliminary Scene Summary &amp; Field Notes</h3>
+          <p>At 23:47, an incident was reported inside the private study at Blackwood House while relentless rain pounded the roof, soaked the gravel drive, and turned the surrounding estate grounds into dark, slick mud. Because the storm was heavy enough to soak anyone crossing open ground within seconds, responding notes treated indoor movement and exterior timing as critical factors from the very start. Four people were documented inside the estate during the evening leading up to the report: Elias Reed, Clara Voss, Noah Grant, and Mira Lane.</p>
+          <p>First-pass room observations noted no obvious forced entry through the main doors, an antique pendulum clock inside the study sitting frozen on the wall, and an outgoing warning message sent earlier in the night at 23:27. None of those details alone told the full story, which is why the preliminary report logged every initial observation before any conclusion could be drawn.</p>
+          <div class="quote-box">
+            <strong>Lead Officer Note:</strong> Initial witness accounts were recorded while nerves were high and before forensic logs, hidden desk records, and glass reflections were compared side by side. Verify the discovery timestamp from the report to open the full analysis stage.
+          </div>
+          <label class="field-label" for="report-time-input">Lock Puzzle: Enter the 4-digit incident discovery time recorded in the report (HHMM).</label>
+          <div class="inline-form">
+            <input id="report-time-input" type="text" maxlength="4" placeholder="Example: 0800" autocomplete="off" />
+            <button id="unlock-stage-2-btn" class="btn btn-red" type="button">Unlock Stage 2</button>
+          </div>
+          <p id="stage-1-feedback" class="feedback"></p>
+        </article>
+      </section>
+
+      <section id="stage-2" class="stage-panel">
+        <div class="panel-head">
+          <h2>Stage 2 — Full Case Analysis</h2>
+          <p>Compare early notes against logs, decrypt Adrian's clue, and use Red Key E-05 to unlock Suspect Interviews.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="box-panel">
+            <span class="tag">ANALYTICAL BREAKDOWN</span>
+            <h3>Forensic &amp; Log Cross-Check</h3>
+            <p><strong>Clock vs. Digital Time:</strong> When investigators examined the study, the antique clock was stopped at 23:32, which at first glance looked like a fixed timestamp for the trouble inside the room. However, a separate digital device in the house continued recording normal time without interruption, proving that a stopped wall clock cannot be trusted on its own to set the true sequence of events.</p>
+            <p><strong>Generator &amp; Hallway:</strong> Reviewing the utility records shows the estate generator ran steadily at 22:00, 22:30, 23:00, 23:30, and 00:00, directly contradicting any claim of a power failure around 23:20. Meanwhile, faint wet footprints in the hallway show dampness indoors without a matching trail of someone walking straight in from the storm outside—meaning a suspicious story or hallway print still has to be weighed carefully against what actually caused the study incident.</p>
+            <p class="quote-box"><strong>Encrypted Clue:</strong> "TRUST THE TIMELINE" — Adrian's 23:27 outgoing message warns: "If anything happens to me, don't trust the obvious answer."</p>
+          </article>
+
+          <article class="box-panel">
+            <span class="tag">LOCK PUZZLE // FILE &amp; RED KEY E-05</span>
+            <h3>Decrypt &amp; Open Hidden Drawer</h3>
+            <p class="muted-note">Before moving into suspect interviews, confirm the key word from Adrian's warning clue and use Red Key E-05 recovered beneath his study desk to inspect what was stashed out of plain sight.</p>
+            <label class="field-label" for="code-input">1. Type the 8-letter key word after "TRUST THE":</label>
+            <div class="inline-form">
+              <input id="code-input" type="text" placeholder="8-letter key word..." autocomplete="off" />
+              <button id="unlock-code-btn" class="btn btn-ghost" type="button">Check Word</button>
+            </div>
+            <p id="code-feedback" class="feedback"></p>
+
+            <label class="field-label" for="open-drawer-btn">2. Use Red Key E-05 recovered from under Adrian's desk:</label>
+            <button id="open-drawer-btn" class="btn btn-ghost" type="button">Use Red Key (E-05)</button>
+            <p id="drawer-feedback" class="feedback"></p>
+
+            <div id="drawer-docs" class="secret-box hidden">
+              <p class="quote-box">"Look at what they say. Then look at what they couldn't possibly know."</p>
+              <p><strong>Altered Research Records:</strong> Internal access logs show confidential research files were modified from a workstation tied to Clara Voss, raising sharp questions about her motives and access.</p>
+              <p><strong>Study Reflection Note:</strong> A closer look at the glass reflection near the study picks up a bracelet resembling Clara's bracelet right near the study area, clashing with her claim of staying away.</p>
+            </div>
+
+            <button id="unlock-stage-3-btn" class="btn btn-red" type="button">Unlock Stage 3 (Interviews)</button>
+            <p id="stage-2-feedback" class="feedback"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="stage-3" class="stage-panel">
+        <div class="panel-head">
+          <h2>Stage 3 — Suspect Interviews</h2>
+          <p>Interview all four people, then solve the interview contradiction puzzle to open Evidence Investigation.</p>
+        </div>
+
+        <div id="suspects-grid" class="card-grid"></div>
+
+        <article class="box-panel interview-puzzle">
+          <span class="tag">INTERVIEW PUZZLE</span>
+          <h3>Spot the Impossible Detail</h3>
+          <p>During questioning, each of the four occupants offered an explanation of where they were and what they noticed around the house. However, investigators had kept the exact time of the stopped study clock to themselves—meaning anyone who brought up <strong>23:32</strong> unprompted knew a detail that had not been publicly shared. Select who mentioned 23:32 to unlock Stage 4.</p>
+          <div class="inline-form">
+            <select id="interview-suspect-select" class="select-input">
+              <option value="">Choose a suspect...</option>
+              <option value="elias">Elias Reed</option>
+              <option value="clara">Clara Voss</option>
+              <option value="noah">Noah Grant</option>
+              <option value="mira">Mira Lane</option>
+            </select>
+            <button id="unlock-stage-4-btn" class="btn btn-red" type="button">Unlock Stage 4</button>
+          </div>
+          <p id="stage-3-feedback" class="feedback"></p>
+        </article>
+      </section>
+
+      <section id="stage-4" class="stage-panel">
+        <div class="panel-head">
+          <h2>Stage 4 — Evidence Investigation &amp; Timeline</h2>
+          <p>Inspect evidence notes (E-01 to E-06), arrange the timeline from 23:15 to 23:47, and verify to unlock Stage 5.</p>
+        </div>
+
+        <div id="evidence-grid" class="card-grid"></div>
+
+        <div class="box-panel timeline-box">
+          <span class="tag">TIMELINE PUZZLE</span>
+          <h3>Order Events Chronologically (23:15 → 23:47)</h3>
+          <p class="muted-note">When you line up every timestamp from 23:15 to 23:47, the whole sequence tightens up: you can see how the clock stopping at 23:32 sits before Clara leaves the study around 23:38, followed by the hallway return, Mira approaching, and the 23:47 discovery. Use the Up and Down buttons to put all eight events in strict chronological order.</p>
+          <ul id="timeline-list" class="timeline-list"></ul>
+          <div class="actions-row">
+            <button id="check-timeline-btn" class="btn btn-red" type="button">Verify Timeline &amp; Unlock Stage 5</button>
+            <p id="timeline-feedback" class="feedback"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="stage-5" class="stage-panel">
+        <div class="panel-head">
+          <h2>Stage 5 — Final Conclusion</h2>
+          <p>Select the person responsible for altering the records and manipulating the timeline, then submit your conclusion.</p>
+        </div>
+
+        <p class="muted-note" style="margin-bottom: 1rem;">Weigh every alibi against the physical logs, the hidden drawer files, the glass reflection, and the unprompted mention of 23:32. Pick the suspect whose actions actually tie the evidence together and submit your final conclusion.</p>
+
+        <div id="deduction-choices" class="deduction-grid"></div>
+        <div class="actions-row">
+          <button id="accuse-btn" class="btn btn-red" type="button">Submit Final Conclusion</button>
+          <p id="deduction-feedback" class="feedback"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="close-modal" class="close-btn" type="button" aria-label="Close modal">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <section id="ji-archive" class="ji-archive hidden">
+    <div class="phone-device">
+      <div class="phone-top">
+        <span class="phone-pill">ARCHIVE UNLOCKED // FOR JI</span>
+        <h2>Ji's Memory Album</h2>
+        <p class="phone-sub">A private collection of moments worth keeping. Three photographs, three stories, and little pieces of us.</p>
+      </div>
+
+      <div class="album-cards">
+        <article class="memory-card">
+          <div class="photo-slot">
+            <img src="assets/memory1.jpg" alt="Our Little Secret" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">[ Add assets/memory1.jpg ]</div>
+          </div>
+          <h3>Our Little Secret</h3>
+          <p class="memory-essay">Our first picture ever. Our little secret spot. I don't think I could ever look at that picture without remembering everything that came with it. We were scared of getting closer, scared of what it might mean, and somehow still finding our way back to each other. There were days when all we could think about was getting through another day, figuring things out and somehow keeping us alive through all the uncertainty. It's funny how one picture can hold so many memories. Maybe nobody else would understand what makes that place or that picture so special, but I think that's what makes it ours.</p>
+        </article>
+
+        <article class="memory-card">
+          <div class="photo-slot">
+            <img src="assets/memory2.jpg" alt="The Day You Made Me Play Everything" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">[ Add assets/memory2.jpg ]</div>
+          </div>
+          <h3>The Day You Made Me Play Everything</h3>
+          <p class="memory-essay">I still don't know what got into you that day, but apparently, sitting peacefully was not an option. You had decided that I was going to play catch the ball, table tennis and even tag. And somehow, you managed to drag me into all three. I don't remember agreeing to participate in a full sports festival, but there I was, playing along anyway. You were having the time of your life, and I was probably just trying to keep up with whatever activity you came up with next.
+
+The funny part is that, while we were busy playing around and enjoying ourselves, we had no idea what was happening with the people around us. We didn't realise that some of the very people beside us had been hurting me for quite some time. Looking back, it's strange how we could have such an ordinary, silly day without knowing what was going on underneath it all.
+
+But I still remember that day. Mostly because you apparently thought I needed to try every sport known to mankind.</p>
+        </article>
+
+        <article class="memory-card">
+          <div class="photo-slot">
+            <img src="assets/memory3.jpg" alt="The Kochi Trip" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="photo-placeholder">[ Add assets/memory3.jpg ]</div>
+          </div>
+          <h3>The Kochi Trip</h3>
+          <p class="memory-essay">Our IV to Kochi. I still remember the little things from that journey. The way you always served me first, the way you kept taking pictures throughout the trip (most of which, by the way, I still haven't received). The way you'd see something that reminded you of me and immediately want to buy it for me. I don't think you realise how often you do that.
+
+And then there's the bike model. I still don't completely understand what's so special about it, and I probably never will. But I remember buying it for you and, more than anything, I remember how emotional you got. You actually cried into my arms. I don't think I expected that reaction, but seeing how much it meant to you made me realise that sometimes the value of a gift has very little to do with the gift itself. It's about knowing someone thought of you.
+
+I guess that's what I'll remember most about that trip. Not just Kochi, not just the pictures, but all those little things you did without making a big deal out of them.</p>
+        </article>
+      </div>
+
+      <div class="closing-note">
+        <p class="closing-quote">"You spent all this time trying to solve the mystery, checking every clue, log, and timeline detail along the way. But there was never really a mystery to solve—I just wanted to make something that felt like an adventure and belonged completely to you."</p>
+        <p class="closing-stamp">CASE 0828 — CLOSED.</p>
+        <button id="restart-from-end-btn" class="btn btn-ghost" type="button">Play Again</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
